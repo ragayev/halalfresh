@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
-import { Check, ShoppingBag, Store } from "lucide-react";
+import { Check, Mail, MessageCircle, Phone, ShoppingBag, Store } from "lucide-react";
 import { useI18n } from "@/i18n/provider";
 import { LOCALES } from "@/i18n/config";
 import { formatMoney } from "@/domain/money";
@@ -176,7 +176,32 @@ export function Footer() {
           </ul>
           {locale === "tr" && <p className="t-small mt-2 text-white/80">Yasal metinler yalnızca Almanca olarak geçerlidir.</p>}
         </nav>
-        <p className="t-small text-white/80">{d.footer.storage}</p>
+        <div className="space-y-4">
+          <div>
+            <p className="mb-3 t-small font-semibold">{locale === "tr" ? "İletişim" : "Kontakt"}</p>
+            <ul className="t-small space-y-1">
+              <li>
+                <a href="tel:+493054881916" className="inline-flex min-h-11 items-center gap-2 text-white/90 underline-offset-4 hover:underline">
+                  <Phone className="size-4 shrink-0" strokeWidth={1.75} aria-hidden />
+                  +49 30 54881916
+                </a>
+              </li>
+              <li>
+                <a href="https://wa.me/491779032429" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 text-white/90 underline-offset-4 hover:underline">
+                  <MessageCircle className="size-4 shrink-0" strokeWidth={1.75} aria-hidden />
+                  WhatsApp: +49 177 9032429
+                </a>
+              </li>
+              <li>
+                <a href="mailto:info@kevser-fleischerei.de" className="inline-flex min-h-11 items-center gap-2 text-white/90 underline-offset-4 hover:underline">
+                  <Mail className="size-4 shrink-0" strokeWidth={1.75} aria-hidden />
+                  info@kevser-fleischerei.de
+                </a>
+              </li>
+            </ul>
+          </div>
+          <p className="t-small text-white/80">{d.footer.storage}</p>
+        </div>
       </Container>
       <div className="border-t border-white/10 py-4 text-center t-caption text-white/70">{t(d.footer.rights, { year: new Date().getFullYear() })}</div>
     </footer>
