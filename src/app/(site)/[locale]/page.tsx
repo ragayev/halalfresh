@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ArrowRight, ChevronDown, Scale, Store, Truck } from "lucide-react";
+import { ArrowRight, Beef, ChevronDown, MapPin, Scale, Store, Truck } from "lucide-react";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { listCategories, listProducts } from "@/server/catalog";
@@ -34,7 +34,11 @@ const COPY = {
     bundles: "Pakete",
     categories: "Kategorien",
     stepsTitle: "So funktioniert’s",
-    steps: ["Bestellen", "Kevser schneidet & wiegt", "Sie zahlen den exakten Betrag & wir liefern"],
+    steps: [
+      [MapPin, "PLZ prüfen", "Prüfen Sie, ob wir zu Ihnen liefern."],
+      [Beef, "Fleisch auswählen", "Wählen Sie Ihr gewünschtes Halal-Fleisch."],
+      [Truck, "Lieferung erhalten", "Unser Metzgereipartner bereitet Ihre Bestellung vor und liefert sie zu Ihnen."],
+    ],
     aboutTitle: "Über Kevser",
     about: "Kevser Fleischerei bereitet Ihre Bestellung als lokaler Metzger in Berlin vor: Fleisch wird zugeschnitten, gewogen und zur Lieferung bereitgestellt.",
     faqTitle: "Häufige Fragen",
@@ -65,7 +69,11 @@ const COPY = {
     bundles: "Paketler",
     categories: "Kategoriler",
     stepsTitle: "Nasıl çalışır",
-    steps: ["Sipariş verin", "Kevser keser ve tartar", "Tam tutarı ödersiniz, biz teslim ederiz"],
+    steps: [
+      [MapPin, "Posta kodunu kontrol edin", "Size teslimat yapıp yapmadığımızı kontrol edin."],
+      [Beef, "Et seçin", "İstediğiniz helal eti seçin."],
+      [Truck, "Teslimatı alın", "Kasap ortağımız siparişinizi hazırlar ve size teslim eder."],
+    ],
     aboutTitle: "Kevser hakkında",
     about: "Kevser Fleischerei, Berlin’deki yerel kasap iş ortağımızdır. Etler siparişinize göre hazırlanır, tartılır ve teslimata hazırlanır.",
     faqTitle: "Sık sorulan sorular",
@@ -141,6 +149,25 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </Container>
       </section>
 
+      {/* Compact process strip; details live on the how-it-works page (linked here and in the footer). */}
+      <section aria-labelledby="steps-title" className="border-y border-border bg-surface-alt">
+        <Container className="py-6 sm:py-7">
+          <h2 id="steps-title" className="sr-only">{c.stepsTitle}</h2>
+          <ol className="grid gap-4 sm:grid-cols-3 sm:gap-6">
+            {c.steps.map(([Icon, heading, description], i) => (
+              <li key={heading} className="flex items-start gap-3">
+                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-primary-soft"><Icon className="size-5 text-primary" strokeWidth={1.75} aria-hidden /></span>
+                <div>
+                  <p className="font-semibold"><span className="text-primary">{i + 1}.</span> {heading}</p>
+                  <p className="mt-0.5 text-sm text-text-muted">{description}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <Link href={"/" + locale + "/how-it-works"} className="mt-3 inline-flex min-h-11 items-center gap-1 text-sm font-medium text-primary hover:underline">{c.how}<ArrowRight className="size-4" aria-hidden /></Link>
+        </Container>
+      </section>
+
       {categories.length > 0 && (
         <Container className="py-9 sm:py-12">
           <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
@@ -201,21 +228,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           ))}
         </ul>
       </Container>
-
-      <section className="bg-surface-alt py-10 sm:py-12">
-        <Container>
-          <h2 className="t-h2 mb-5">{c.stepsTitle}</h2>
-          <ol className="grid gap-4 md:grid-cols-3">
-            {c.steps.map((s, i) => (
-              <li key={s} className="flex items-center gap-3 rounded-[var(--radius-lg)] bg-surface p-4">
-                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-primary text-text-inverse font-semibold">{i + 1}</span>
-                <p className="text-base font-semibold">{s}</p>
-              </li>
-            ))}
-          </ol>
-          <Link href={"/" + locale + "/how-it-works"} className="mt-4 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary hover:underline">{c.how}<ArrowRight className="size-4" aria-hidden /></Link>
-        </Container>
-      </section>
 
       <Container className="grid items-center gap-5 py-10 sm:grid-cols-[180px_1fr] sm:gap-10 sm:py-12">
         <div className="flex items-center justify-center rounded-[var(--radius-lg)] border border-border bg-surface p-5">

@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
-import { Check, Menu, ShoppingBag, Store } from "lucide-react";
+import { Check, ShoppingBag, Store } from "lucide-react";
 import { useI18n } from "@/i18n/provider";
 import { LOCALES } from "@/i18n/config";
 import { formatMoney } from "@/domain/money";
@@ -79,34 +79,17 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-border bg-surface">
       <Container className="flex h-16 items-center gap-3 lg:gap-6">
         <Logo />
-        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Main" className="flex items-center">
           <Link href={`/${locale}/shop`} className="rounded-[var(--radius-md)] px-3 py-2.5 font-medium hover:bg-surface-alt">
             {d.nav.shop}
           </Link>
-          <Link href={`/${locale}/how-it-works`} className="rounded-[var(--radius-md)] px-3 py-2.5 font-medium hover:bg-surface-alt">
-            {locale === "tr" ? "Nasıl çalışır" : "So funktioniert’s"}
-          </Link>
         </nav>
         <div className="ms-auto flex items-center gap-1 sm:gap-2">
-          <div className="hidden sm:block"><PostcodeChip /></div>
+          <PostcodeChip />
           <Suspense fallback={null}>
             <LanguageToggle />
           </Suspense>
           <CartButton />
-          {/* Mobile menu: full-height sheet without JS (details). */}
-          <details className="group lg:hidden">
-            <summary aria-label={d.nav.menu} className="grid size-11 cursor-pointer list-none place-items-center rounded-full hover:bg-surface-alt [&::-webkit-details-marker]:hidden">
-              <Menu className="size-6" strokeWidth={1.75} aria-hidden />
-            </summary>
-            <div className="fixed inset-x-0 top-16 z-50 h-[calc(100dvh-4rem)] overflow-y-auto bg-surface p-4 shadow-lg">
-              <nav aria-label="Mobile" className="flex flex-col gap-1 text-lg">
-                <Link href={`/${locale}/shop`} className="flex min-h-12 items-center rounded-[var(--radius-md)] px-3 hover:bg-surface-alt">{d.nav.shop}</Link>
-                <Link href={`/${locale}/how-it-works`} className="flex min-h-12 items-center rounded-[var(--radius-md)] px-3 hover:bg-surface-alt">{locale === "tr" ? "Nasıl çalışır" : "So funktioniert’s"}</Link>
-                <Link href={`/${locale}/cart`} className="flex min-h-12 items-center rounded-[var(--radius-md)] px-3 hover:bg-surface-alt">{d.nav.cart}</Link>
-                <div className="px-3 pt-4"><PostcodeChip /></div>
-              </nav>
-            </div>
-          </details>
         </div>
       </Container>
     </header>
