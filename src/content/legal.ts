@@ -9,13 +9,13 @@ export const legalContent: Record<LegalSlug, { heading: string; body: string[] }
   agb: [
     {
       heading: "AGB & Widerruf der Kevser Fleischerei",
-      body: ["Halal Fresh vermittelt Bestellungen. Verkäufer und Lieferant ist die Kevser Fleischerei (Hermannstraße 64, 12049 Berlin).", "[PLATZHALTER: Die AGB und Widerrufsbelehrung der Kevser Fleischerei werden vom Inhaber geliefert und hier im Volltext angezeigt. Die PDF-Fassung wird jeder Bestellbestätigung beigefügt.]"],
+      body: ["Kasapbox vermittelt Bestellungen. Verkäufer und Lieferant ist die Kevser Fleischerei (Hermannstraße 64, 12049 Berlin).", "[PLATZHALTER: Die AGB und Widerrufsbelehrung der Kevser Fleischerei werden vom Inhaber geliefert und hier im Volltext angezeigt. Die PDF-Fassung wird jeder Bestellbestätigung beigefügt.]"],
     },
   ],
   privacy: [
     {
       heading: "1. Controller",
-      body: ["[TODO: Operator of Halal Fresh — legal name, address, contact email.]"],
+      body: ["[TODO: Operator of Kasapbox — legal name, address, contact email.]"],
     },
     {
       heading: "2. Data we process",
@@ -51,7 +51,7 @@ export const legalContent: Record<LegalSlug, { heading: string; body: string[] }
     {
       heading: "Seller of the goods",
       body: [
-        "Halal Fresh vermittelt Bestellungen. Verkäufer und Lieferant ist die Kevser Fleischerei (Hermannstraße 64, 12049 Berlin).",
+        "Kasapbox vermittelt Bestellungen. Verkäufer und Lieferant ist die Kevser Fleischerei (Hermannstraße 64, 12049 Berlin).",
         "Goods are sold and fulfilled by the partner butcher named at checkout. [TODO: Butcher legal name, address, register data, food-business registration / supervisory authority.]",
       ],
     },
@@ -64,8 +64,8 @@ export const legalContent: Record<LegalSlug, { heading: string; body: string[] }
     {
       heading: "1. Scope & roles",
       body: [
-        "Halal Fresh vermittelt Bestellungen. Verkäufer und Lieferant ist die Kevser Fleischerei (Hermannstraße 64, 12049 Berlin).",
-        "Halal Fresh operates the online marketplace and order handling. The contract of sale is concluded with the partner butcher named at checkout. [TODO: confirm contractual structure with counsel.]",
+        "Kasapbox vermittelt Bestellungen. Verkäufer und Lieferant ist die Kevser Fleischerei (Hermannstraße 64, 12049 Berlin).",
+        "Kasapbox operates the online marketplace and order handling. The contract of sale is concluded with the partner butcher named at checkout. [TODO: confirm contractual structure with counsel.]",
       ],
     },
     {

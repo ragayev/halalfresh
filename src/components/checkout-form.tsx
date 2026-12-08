@@ -448,8 +448,8 @@ export function CheckoutForm() {
 function TermsLabel() {
   const { locale } = useI18n();
   const parts = (locale === "tr"
-    ? "Kevser Fleischerei {agb} ve Halal Fresh {terms} metinlerini kabul ediyorum."
-    : "Ich akzeptiere die {agb} der Kevser Fleischerei und die {terms} von Halal Fresh."
+    ? "Kevser Fleischerei {agb} ve Kasapbox {terms} metinlerini kabul ediyorum."
+    : "Ich akzeptiere die {agb} der Kevser Fleischerei und die {terms} von Kasapbox."
   ).split(/(\{agb\}|\{terms\})/);
   return (
     <span>

@@ -39,16 +39,16 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     openGraph: {
       type: "website",
       siteName: d.brand.name,
+      images: [{ url: "/brand/kasapbox-share.jpg", width: 600, height: 600, alt: d.brand.name }],
       title: d.brand.tagline,
       description: d.home.heroText,
       locale,
     },
     icons: {
       icon: [
-        { url: "/icon.svg", type: "image/svg+xml" },
-        { url: "/icon-32.png", sizes: "32x32", type: "image/png" },
+        { url: "/brand/kasapbox-32.png", sizes: "32x32", type: "image/png" },
       ],
-      apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+      apple: [{ url: "/brand/kasapbox-180.png", sizes: "180x180", type: "image/png" }],
     },
   };
 }

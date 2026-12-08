@@ -7,7 +7,8 @@ import { logoutAction } from "./actions";
 import { AdminNav } from "@/components/admin/admin-nav";
 
 export const metadata: Metadata = {
-  title: "Halal Fresh Admin",
+  title: "Kasapbox Admin",
+  icons: { icon: "/brand/kasapbox-32.png" },
   robots: { index: false, follow: false },
 };
 
@@ -18,8 +19,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       <body className="min-h-dvh bg-[#f7f7f8] pb-16 lg:pb-0">
         <header className="border-b border-border bg-surface">
           <div className="flex h-14 items-center gap-4 px-4">
-            <Link href="/admin/orders" className="inline-flex min-h-11 items-center gap-2" aria-label="Halal Fresh Admin">
-              <Image src="/brand/halal-fresh-logo.svg" alt="Halal Fresh" width={1035} height={372} className="h-9 w-auto" />
+            <Link href="/admin/orders" className="inline-flex min-h-11 items-center gap-2" aria-label="Kasapbox Admin">
+              <Image src="/brand/kasapbox-header.webp" alt="Kasapbox" width={480} height={144} className="h-9 w-auto" />
               <span className="text-sm font-semibold text-text-muted">Admin</span>
             </Link>
             {admin && (

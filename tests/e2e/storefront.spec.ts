@@ -19,7 +19,7 @@ test.describe.serial("MVP journey", () => {
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Frisches Halal-Fleisch");
     await expect(page.getByText("Von der Kevser Fleischerei in Berlin")).toBeVisible();
     await expect(page.getByTestId("hero-postcode").locator('input[name="postcode"]')).toBeVisible();
-    await expect(page.getByText("Halal Fresh vermittelt Bestellungen. Verkäufer und Lieferant ist die Kevser Fleischerei.").first()).toBeVisible();
+    await expect(page.getByText("Kasapbox vermittelt Bestellungen. Verkäufer und Lieferant ist die Kevser Fleischerei.").first()).toBeVisible();
     await page.goto("/de/shop?category=lamb");
     await expect(page.getByTestId("product-card")).toHaveCount(3);
     // DE/TR remains visible in the header, including on mobile.

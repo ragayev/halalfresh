@@ -13,18 +13,17 @@ import { Container, ProgressBar } from "./ui";
 import { PostcodeChip } from "./delivery-ui";
 import { cn } from "@/lib/utils";
 
-/** Original Halal Fresh oxblood logo: H / negative-space bull and stacked wordmark. */
 export function Logo({ className }: { className?: string }) {
   const { locale } = useI18n();
   return (
-    <Link href={`/${locale}`} className={cn("inline-flex min-h-11 shrink-0 items-center", className)} aria-label="Halal Fresh">
+    <Link href={`/${locale}`} className={cn("inline-flex min-h-11 shrink-0 items-center", className)} aria-label="Kasapbox">
       <Image
-        src="/brand/halal-fresh-logo.svg"
+        src="/brand/kasapbox-header.webp"
         alt=""
-        width={1035}
-        height={372}
+        width={480}
+        height={144}
         priority
-        className="h-9 w-auto sm:h-11"
+        className="h-9 w-auto rounded sm:h-11"
       />
     </Link>
   );
@@ -150,11 +149,11 @@ export function Footer() {
     <footer className="mt-20 bg-ink text-text-inverse">
       <Container className="grid gap-8 py-12 md:grid-cols-3">
         <div className="space-y-3">
-          <Image src="/brand/halal-fresh-logo-inverse.svg" alt="Halal Fresh" width={1035} height={372} className="h-14 w-auto" />
+          <Image src="/brand/kasapbox.webp" alt="Kasapbox" width={800} height={800} className="size-24 rounded-lg" />
           <p className="t-small flex gap-2 text-white/80">
             <Store className="mt-0.5 size-5 shrink-0" strokeWidth={1.75} aria-hidden />
             <span>
-              {locale === "tr" ? "Halal Fresh siparişleri aktarır. Satıcı ve teslimatçı Kevser Fleischerei'dir." : "Halal Fresh vermittelt Bestellungen. Verkäufer und Lieferant ist die Kevser Fleischerei."}
+              {locale === "tr" ? "Kasapbox siparişleri aktarır. Satıcı ve teslimatçı Kevser Fleischerei'dir." : "Kasapbox vermittelt Bestellungen. Verkäufer und Lieferant ist die Kevser Fleischerei."}
             </span>
           </p>
           <p className="t-small text-white/80">{locale === "tr" ? "Ödeme: PayPal · Nakit (2. siparişten itibaren)" : "Zahlung: PayPal · Bar (ab 2. Bestellung)"}</p>

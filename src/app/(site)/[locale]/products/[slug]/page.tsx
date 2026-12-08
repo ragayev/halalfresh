@@ -31,9 +31,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       languages: Object.fromEntries(LOCALES.map((l) => [l, `/${l}/products/${slug}`])),
     },
     openGraph: {
+      siteName: "Kasapbox",
       title: p.name,
       description: p.description.slice(0, 160),
-      images: p.images[0] ? [{ url: p.images[0].src }] : undefined,
+      images: [{ url: p.images[0]?.src ?? "/brand/kasapbox-share.jpg" }],
     },
   };
 }
