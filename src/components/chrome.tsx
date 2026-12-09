@@ -23,7 +23,7 @@ export function Logo({ className }: { className?: string }) {
         width={480}
         height={144}
         priority
-        className="h-9 w-auto rounded sm:h-11"
+        className="h-10 w-auto sm:h-12"
       />
     </Link>
   );
@@ -74,11 +74,13 @@ function LanguageToggle() {
 
 export function Header() {
   const { locale, d } = useI18n();
+  // Header uses the page background so the logo's cream backdrop blends in instead of showing as a box.
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-surface">
-      <Container className="flex h-16 items-center gap-3 lg:gap-6">
+    <header className="sticky top-0 z-40 border-b border-border bg-bg">
+      <Container className="flex h-16 items-center gap-2 sm:h-[72px] sm:gap-3 lg:gap-6">
         <Logo />
-        <nav aria-label="Main" className="flex items-center">
+        {/* On phones the shop is reached from the hero CTA; the header row is too narrow for logo, link and controls. */}
+        <nav aria-label="Main" className="hidden items-center sm:flex">
           <Link href={`/${locale}/shop`} className="rounded-[var(--radius-md)] px-3 py-2.5 font-medium hover:bg-surface-alt">
             {d.nav.shop}
           </Link>
@@ -149,7 +151,7 @@ export function Footer() {
     <footer className="mt-20 bg-ink text-text-inverse">
       <Container className="grid gap-8 py-12 md:grid-cols-3">
         <div className="space-y-3">
-          <Image src="/brand/kasapbox.webp" alt="Kasapbox" width={800} height={800} className="size-24 rounded-lg" />
+          <Image src="/brand/kasapbox.webp" alt="Kasapbox" width={800} height={800} className="size-28 rounded-2xl shadow-lg ring-1 ring-white/10" />
           <p className="t-small flex gap-2 text-white/80">
             <Store className="mt-0.5 size-5 shrink-0" strokeWidth={1.75} aria-hidden />
             <span>

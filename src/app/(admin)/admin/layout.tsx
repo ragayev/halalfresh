@@ -17,7 +17,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   return (
     <html lang="de">
       <body className="min-h-dvh bg-[#f7f7f8] pb-16 lg:pb-0">
-        <header className="border-b border-border bg-surface">
+        <header className="border-b border-border bg-bg">
           <div className="flex h-14 items-center gap-4 px-4">
             <Link href="/admin/orders" className="inline-flex min-h-11 items-center gap-2" aria-label="Kasapbox Admin">
               <Image src="/brand/kasapbox-header.webp" alt="Kasapbox" width={480} height={144} className="h-9 w-auto" />
