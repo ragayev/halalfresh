@@ -87,6 +87,53 @@ const COPY = {
   },
 } as const;
 
+/** Seasonal promo band. Plain month ranges; nothing time-limited or price-related is claimed. */
+const SEASONS = [
+  {
+    months: [11, 0, 1],
+    category: "dana",
+    image: "/images/products/dana/dana-incik.webp",
+    de: { eyebrow: "Winterzeit", title: "Schmorzeit: Rind und Lamm für Eintopf und Ofen", text: "Gulasch, Schulter und Beinscheibe, beim Metzger frisch zugeschnitten.", cta: "Zum Schmorfleisch" },
+    tr: { eyebrow: "Kış sofrası", title: "Güveç ve fırın için dana ve kuzu", text: "Kuşbaşı, kol ve incik, kasabımızda taze kesilir.", cta: "Etleri gör" },
+  },
+  {
+    months: [3, 4, 5, 6, 7, 8],
+    category: "mangal",
+    image: "/images/products/mangal/tavuk-sis.webp",
+    de: { eyebrow: "Grillsaison", title: "Alles für den Grill: Spieße, Köfte und Marinaden", text: "Vom Metzger vorbereitet, Sie müssen nur noch grillen.", cta: "Zum Grillfleisch" },
+    tr: { eyebrow: "Mangal sezonu", title: "Mangal için her şey: şiş, köfte ve marineler", text: "Kasabımız hazırlar, size sadece pişirmek kalır.", cta: "Mangallıkları gör" },
+  },
+] as const;
+
+function SeasonBand({ locale }: { locale: "de" | "tr" }) {
+  const season = SEASONS.find((x) => (x.months as readonly number[]).includes(new Date().getMonth()));
+  if (!season) return null;
+  const t = season[locale];
+  return (
+    <Container className="pb-2">
+      <Link
+        href={"/" + locale + "/shop?category=" + season.category}
+        className="card-lift group relative grid overflow-hidden rounded-[var(--radius-lg)] bg-primary text-text-inverse sm:grid-cols-[1fr_minmax(0,40%)]"
+      >
+        <div aria-hidden className="pointer-events-none absolute -left-16 -top-24 size-64 rounded-full bg-accent/25 blur-3xl" />
+        <div className="relative p-6 sm:p-8 lg:p-10">
+          <span className="inline-flex rounded-full bg-accent px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">{t.eyebrow}</span>
+          <h2 className="mt-3 font-display text-2xl font-semibold leading-tight !text-white sm:text-3xl">{t.title}</h2>
+          <p className="mt-2 max-w-md text-white/80">{t.text}</p>
+          <span className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-button)] bg-white px-5 font-semibold text-primary transition-colors group-hover:bg-accent-soft">
+            {t.cta}
+            <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />
+          </span>
+        </div>
+        <div className="relative hidden min-h-56 sm:block">
+          <Image src={season.image} alt="" fill sizes="(min-width:1024px) 480px, 40vw" className="object-cover scale-[1.12] transition-transform duration-500 ease-out group-hover:scale-[1.18]" />
+          <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-primary via-primary/20 to-transparent" />
+        </div>
+      </Link>
+    </Container>
+  );
+}
+
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
@@ -115,13 +162,16 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     <>
       {/* Local-butcher trust, a clear price promise and a working delivery postcode check. */}
       <section className="relative isolate overflow-hidden bg-[#F6EFE3]">
-        {/* Full-bleed photo; a blurred cream veil on the text side keeps copy readable. */}
-        <Image src="/hero-spread.jpg" alt="" fill priority sizes="100vw" className="-z-20 object-cover object-[75%_center]" />
+        {/* Phones: the photo sits in the top band and fades into cream under the copy. Desktop: full-bleed with a veil on the text side. */}
+        <div className="absolute inset-x-0 top-0 -z-20 h-72 sm:h-80 lg:inset-y-0 lg:h-auto">
+          <Image src="/hero-spread.jpg" alt="" fill priority sizes="100vw" className="object-cover object-[70%_center]" />
+        </div>
+        <div aria-hidden className="hero-veil-mobile absolute inset-0 -z-10 lg:hidden" />
         <div
           aria-hidden
-          className="absolute inset-0 -z-10 bg-[#F6EFE3]/85 backdrop-blur-md lg:bg-transparent lg:bg-gradient-to-r lg:from-[#F6EFE3] lg:via-[#F6EFE3]/90 lg:via-45% lg:to-[#F6EFE3]/0 lg:[mask-image:linear-gradient(to_right,black_40%,transparent_72%)]"
+          className="absolute inset-0 -z-10 hidden lg:block lg:bg-gradient-to-r lg:from-[#F6EFE3] lg:via-[#F6EFE3]/90 lg:via-45% lg:to-[#F6EFE3]/0 lg:[mask-image:linear-gradient(to_right,black_40%,transparent_72%)]"
         />
-        <Container className="relative py-7 sm:py-10 lg:py-14">
+        <Container className="relative pb-7 pt-40 sm:pb-10 sm:pt-48 lg:py-14">
           <div className="min-w-0 lg:max-w-[40rem]">
             <div className="mb-5 inline-flex max-w-full items-center gap-3 rounded-[var(--radius-lg)] border border-border bg-white/85 px-3 py-2">
               <Image src="/kevser-logo.png" alt="" width={400} height={289} className="h-10 w-auto shrink-0 object-contain" />
@@ -174,24 +224,31 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <div><h2 className="t-h2">{c.categories}</h2><p className="mt-1 text-sm text-text-muted">{c.categoriesSub}</p></div>
             <Link href={"/" + locale + "/shop"} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary hover:underline">{c.allProducts}<ArrowRight className="size-4" aria-hidden /></Link>
           </div>
-          <ul className="grid grid-cols-3 gap-2 sm:gap-4 lg:grid-cols-6">
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
             {categories.map((cat) => (
               <li key={cat.id}>
-                <Link href={"/" + locale + "/shop?category=" + encodeURIComponent(cat.slug)} className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-lg)] border border-border bg-surface transition-colors hover:border-primary/40 hover:bg-surface-alt">
-                  <div className="relative aspect-[5/4] w-full bg-[#FAF9F6]">
-                    {cat.imageUrl ? (
-                      <ProductImage src={cat.imageUrl} alt="" sizes="(min-width:1024px) 180px, (min-width:640px) 32vw, 33vw" className="object-contain p-2" />
-                    ) : (
-                      <div className="grid h-full place-items-center text-primary/60"><Store className="size-9" aria-hidden /></div>
-                    )}
-                  </div>
-                  <span className="flex min-h-11 items-center justify-center px-1 py-2 text-center text-xs font-semibold text-text sm:text-base">{cat.name}</span>
+                <Link
+                  href={"/" + locale + "/shop?category=" + encodeURIComponent(cat.slug)}
+                  className="card-lift group relative block aspect-[4/3] overflow-hidden rounded-[var(--radius-lg)] bg-surface-alt ring-1 ring-border lg:aspect-[4/5]"
+                >
+                  {cat.imageUrl ? (
+                    <ProductImage src={cat.imageUrl} alt="" sizes="(min-width:1024px) 200px, (min-width:640px) 32vw, 50vw" className="object-cover scale-[1.12] transition-transform duration-500 ease-out group-hover:scale-[1.18]" />
+                  ) : (
+                    <div className="grid h-full place-items-center text-primary/60"><Store className="size-9" aria-hidden /></div>
+                  )}
+                  <div aria-hidden className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/70 via-black/25 to-transparent" />
+                  <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-1 p-3 text-base font-semibold text-white drop-shadow-sm sm:text-lg">
+                    {cat.name}
+                    <ArrowRight className="size-4 shrink-0 opacity-80 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />
+                  </span>
                 </Link>
               </li>
             ))}
           </ul>
         </Container>
       )}
+
+      <SeasonBand locale={locale} />
 
       {/* Only show products that the customer can actually buy at a confirmed price. */}
       {featured.length > 0 && (
@@ -201,9 +258,14 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               <div><h2 className="t-h2">{c.featured}</h2><p className="mt-1 text-sm text-text-muted">{c.featuredSub}</p></div>
               <Link href={"/" + locale + "/shop"} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary hover:underline">{c.allProducts}<ArrowRight className="size-4" aria-hidden /></Link>
             </div>
-            <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
-              {featured.map((p, i) => <ProductCard key={p.id} p={p} locale={locale} d={d} priority={i < 4} />)}
-            </div>
+            {/* Horizontal rail: dense like a marketplace shelf, swipeable on phones. */}
+            <ul className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 pt-1 sm:mx-0 sm:gap-4 sm:px-0">
+              {featured.map((p, i) => (
+                <li key={p.id} className="w-[46%] shrink-0 snap-start sm:w-[31%] lg:w-[23.5%]">
+                  <ProductCard p={p} locale={locale} d={d} priority={i < 4} />
+                </li>
+              ))}
+            </ul>
           </Container>
         </section>
       )}

@@ -13,7 +13,7 @@ export function ProductCard({ p, locale, d, priority }: { p: ProductView; locale
   const unit = p.bundle ? d.common.perPackage : d.common.perKg;
   return (
     <article
-      className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-lg)] bg-surface ring-1 ring-border transition-shadow duration-200 hover:shadow-md"
+      className={cn("group flex h-full flex-col overflow-hidden rounded-[var(--radius-lg)] bg-surface ring-1 ring-border", p.isAvailable && "card-lift")}
       data-testid="product-card"
     >
       <Link href={href} className="block" tabIndex={-1} aria-hidden>
@@ -24,12 +24,13 @@ export function ProductCard({ p, locale, d, priority }: { p: ProductView; locale
               alt=""
               priority={priority}
               sizes="(min-width:1280px) 22vw, (min-width:768px) 33vw, 50vw"
-              className={cn("object-contain p-2 transition-transform duration-300 group-hover:scale-[1.02]", !p.isAvailable && "opacity-60 grayscale-[40%]")}
+              className={cn("object-cover scale-[1.12] transition-transform duration-500 ease-out group-hover:scale-[1.18]", !p.isAvailable && "opacity-60 grayscale-[40%]")}
             />
           )}
-          {!p.isAvailable && (
-            <Badge tone="gray" className="absolute start-2 top-2 bg-white/95">
-              {d.common.unavailable}
+          {/* "Unavailable" is already said next to the price; the corner slot is kept for positive badges. */}
+          {p.isAvailable && p.isFeatured && (
+            <Badge tone="accent" className="absolute start-2 top-2 shadow-sm">
+              {d.common.popular}
             </Badge>
           )}
         </div>

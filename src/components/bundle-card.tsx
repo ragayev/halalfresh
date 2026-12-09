@@ -5,13 +5,14 @@ import { formatMoney } from "@/domain/money";
 import { formatWeight } from "@/domain/pricing";
 import { ProductImage } from "./product-image";
 import { AddToCart } from "./add-to-cart";
+import { Badge } from "./ui";
 
 /** Fleischpaket card: large image, name, total weight, price, short description, add-to-cart. Contents live on the detail page. */
 export function BundleCard({ p, locale, d, priority }: { p: ProductView; locale: string; d: Dictionary; priority?: boolean }) {
   const href = `/${locale}/products/${p.slug}`;
   return (
     <article
-      className="group flex flex-col overflow-hidden rounded-[var(--radius-lg)] bg-surface ring-1 ring-border transition-shadow duration-200 hover:shadow-md"
+      className="card-lift group flex flex-col overflow-hidden rounded-[var(--radius-lg)] bg-surface ring-1 ring-border"
       data-testid="bundle-card"
     >
       <Link href={href} className="block" aria-label={p.name}>
@@ -22,9 +23,15 @@ export function BundleCard({ p, locale, d, priority }: { p: ProductView; locale:
               alt={p.images[0].alt}
               priority={priority}
               sizes="(min-width:1024px) 24vw, (min-width:640px) 48vw, 92vw"
-              className="object-contain p-2 transition-transform duration-300 group-hover:scale-[1.02]"
+              className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
             />
           )}
+          <div className="absolute start-2 top-2 flex flex-wrap gap-1.5">
+            {p.isFeatured && <Badge tone="accent" className="shadow-sm">{d.common.popular}</Badge>}
+            {p.bundle && p.bundle.items.length > 1 && (
+              <Badge tone="neutral" className="bg-white/95 shadow-sm">{d.common.bundleKinds.replace("{n}", String(p.bundle.items.length))}</Badge>
+            )}
+          </div>
         </div>
       </Link>
       <div className="flex flex-1 flex-col gap-2 p-4 sm:p-5">

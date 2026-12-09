@@ -43,6 +43,8 @@
     "decrease": "Menge verringern",
     "networkError": "Netzwerkproblem. Bitte Verbindung prüfen und erneut versuchen.",
     "genericError": "Etwas ist schiefgelaufen. Bitte erneut versuchen.",
+    "popular": "Beliebt",
+    "bundleKinds": "{n} Sorten",
     "perPackage": "/Paket",
     "package": "Paket",
     "packages": "Pakete"

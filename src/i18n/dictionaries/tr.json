@@ -43,6 +43,8 @@
     "decrease": "Miktarı azalt",
     "networkError": "Ağ sorunu. Bağlantınızı kontrol edip tekrar deneyin.",
     "genericError": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
+    "popular": "Popüler",
+    "bundleKinds": "{n} çeşit",
     "perPackage": "/paket",
     "package": "paket",
     "packages": "paket"

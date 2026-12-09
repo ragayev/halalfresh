@@ -40,6 +40,10 @@
   --color-primary-soft: #f6e9ea;
   --color-fresh: #2f6b4f;
   --color-fresh-soft: #e7f1eb;
+  /* Warm second accent for badges and promos, so bordo is not the only colour on the page. */
+  --color-accent: #c8902e;
+  --color-accent-strong: #8a5a12;
+  --color-accent-soft: #fbf1de;
 
   --color-bg: #faf6f0;
   --color-surface: #ffffff;
@@ -81,6 +85,9 @@
   --color-primary-soft: var(--color-primary-soft);
   --color-fresh: var(--color-fresh);
   --color-fresh-soft: var(--color-fresh-soft);
+  --color-accent: var(--color-accent);
+  --color-accent-strong: var(--color-accent-strong);
+  --color-accent-soft: var(--color-accent-soft);
   --color-bg: var(--color-bg);
   --color-surface: var(--color-surface);
   --color-surface-alt: var(--color-surface-alt);
@@ -292,4 +299,25 @@ h2 {
 }
 .shine:hover::before {
   transform: translateX(120%);
+}
+
+/* Mobile hero: photo stays visible at the top, cream fades in under the copy. */
+.hero-veil-mobile {
+  background: linear-gradient(to bottom, rgb(246 239 227 / 0) 0, rgb(246 239 227 / 0.15) 9rem, #f6efe3 17rem);
+}
+/* Product and category cards lift slightly on hover (pointer devices only). */
+@media (hover: hover) {
+  .card-lift {
+    transition: transform var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease);
+  }
+  .card-lift:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+  }
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

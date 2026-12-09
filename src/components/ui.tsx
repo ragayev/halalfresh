@@ -136,6 +136,7 @@ const tones = {
   warning: "bg-warning-bg text-warning",
   danger: "bg-danger-bg text-danger",
   info: "bg-info-bg text-info",
+  accent: "bg-accent-soft text-accent-strong",
   // legacy names
   green: "bg-fresh-soft text-fresh",
   amber: "bg-warning-bg text-warning",

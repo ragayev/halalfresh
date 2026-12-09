@@ -148,14 +148,17 @@ export async function listProducts(
       ...(opts.featured ? { isFeatured: true } : {}),
     },
     include,
-    orderBy:
-      opts.sort === "price-asc"
-        ? { pricePerKgCents: "asc" }
+    // Buyable products first under every sort: a grid that opens on "unavailable" cards looks empty.
+    orderBy: [
+      { isAvailable: "desc" },
+      ...(opts.sort === "price-asc"
+        ? [{ pricePerKgCents: "asc" as const }]
         : opts.sort === "price-desc"
-          ? { pricePerKgCents: "desc" }
+          ? [{ pricePerKgCents: "desc" as const }]
           : opts.sort === "name"
-            ? { name: "asc" }
-            : [{ isFeatured: "desc" }, { sortOrder: "asc" }],
+            ? [{ name: "asc" as const }]
+            : [{ isFeatured: "desc" as const }, { sortOrder: "asc" as const }]),
+    ],
     take: opts.limit,
   });
   let views = rows.map((r) => toProductView(r, locale));

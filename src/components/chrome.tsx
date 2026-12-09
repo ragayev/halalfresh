@@ -40,7 +40,7 @@ function CartButton() {
     >
       <ShoppingBag className="size-6" strokeWidth={1.75} aria-hidden />
       {ready && count > 0 && (
-        <span className="pop absolute end-0 top-0.5 grid min-w-5 place-items-center rounded-full bg-primary px-1 text-[11px] font-semibold leading-5 text-text-inverse" data-testid="cart-count">
+        <span key={count} className="pop absolute end-0 top-0.5 grid min-w-5 place-items-center rounded-full bg-primary px-1 text-[11px] font-semibold leading-5 text-text-inverse" data-testid="cart-count">
           {count}
         </span>
       )}
